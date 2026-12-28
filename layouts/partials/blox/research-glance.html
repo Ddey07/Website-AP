@@ -1,0 +1,45 @@
+{{/* BEATS Lab custom block: animated "Research at a glance" figure (Measure, Model, Understand).
+     Inline SVG with a 14-second loop. No external scripts. It pauses off screen, has a pause button,
+     and stays still for visitors who ask their device for reduced motion. The signals are illustrative. */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $title := $block.content.title | emojify | $page.RenderString }}
+{{ partial "figs/style.html" . }}
+<div class="flex flex-col items-center w-full max-w-6xl mx-auto gap-3 justify-center px-4 md:px-8">
+<div class="mb-6 text-3xl font-bold text-gray-900 dark:text-white">{{ $title }}</div>
+<div class="rg" id="rg">
+<div class="rg-top">
+<div class="rg-main"><h3>Measure</h3>
+{{ partial "figs/measure.html" . }}
+<p>Wearables, smartphone surveys (EMA) and location follow each person through the day.</p></div>
+<div><h3>Model</h3><div class="rg-cells">
+<div class="rg-cell">{{ partial "figs/mixed.html" . }}<h4>Mixed-type data</h4><p>Copulas put yes/no answers, ratings and sensor signals on one common scale.</p></div>
+<div class="rg-cell">{{ partial "figs/functional.html" . }}<h4>Functional data</h4><p>Multivariate functional PCA extracts the main patterns in daily curves.</p></div>
+<div class="rg-cell">{{ partial "figs/dynamics.html" . }}<h4>Dynamics</h4><p>Dynamic structural equation models trace effects from one day to the next.</p></div>
+<div class="rg-cell">{{ partial "figs/spatial.html" . }}<h4>Spatial graphical models</h4><p>Bigraphical Gaussian processes learn gene networks across brain tissue.</p></div>
+</div></div>
+</div>
+<div class="rg-learn"><h3>Understand</h3><div class="rg-cells">
+<div class="rg-cell">{{ partial "figs/environment.html" . }}<h4>Environment</h4><p>How do place, light and temperature relate to how people feel?</p></div>
+<div class="rg-cell">{{ partial "figs/phenotypes.html" . }}<h4>Digital phenotypes</h4><p>Which weekly patterns of sleep and activity distinguish mood disorders?</p></div>
+<div class="rg-cell">{{ partial "figs/alert.html" . }}<h4>Early intervention</h4><p>Who may need support, and when?</p></div>
+</div></div>
+<p class="rg-more"><a href="/research/">More about our research →</a></p>
+<div class="rg-foot"><span>Illustrative data</span><button type="button" id="rg-btn" hidden>Pause animation</button></div>
+</div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('rg'),btn=document.getElementById('rg-btn');
+  if(!root||!root.querySelector('svg').pauseAnimations)return;
+  var svgs=[].slice.call(root.querySelectorAll('svg')),playing=true,visible=true;
+  function sync(){var go=playing&&visible;svgs.forEach(function(s){go?s.unpauseAnimations():s.pauseAnimations();});
+    btn.textContent=playing?'Pause animation':'Play animation';}
+  function seek(t){svgs.forEach(function(s){s.setCurrentTime(t);});}
+  btn.hidden=false;
+  btn.addEventListener('click',function(){if(!playing)seek(0);else seek(12.5);playing=!playing;sync();});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){playing=false;seek(12.5);}else{seek(0);}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){visible=e[e.length-1].isIntersecting;sync();},{threshold:.15}).observe(root);}
+  sync();
+})();
+</script>

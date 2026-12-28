@@ -1,0 +1,44 @@
+{{/* BEATS Lab custom block: one research pillar.
+  Usage (in a landing page):
+    - block: research-pillar
+      id: theory
+      content:
+        title: Theory & Methods
+        text: |          # intro, Markdown
+        items:
+          - name: Mixed-type data
+            figure: mixed                      # a file in layouts/partials/figs/ (shown still)
+            images: [{src:, alt:, caption:}]   # or real images instead of `figure`
+            text: |                            # Markdown
+            formula: ['\tau = F(C)']           # LaTeX, one or more equations, optional
+            where: 'what the symbols mean'     # Markdown, optional
+            links: [{name:, url:}]
+*/}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ partialCached "figs/style.html" . }}
+<div class="rp w-full max-w-6xl mx-auto px-4 md:px-8">
+  <h2>{{ $block.content.title | $page.RenderString }}</h2>
+  {{ with $block.content.text }}<div class="rp-intro">{{ . | $page.RenderString (dict "display" "block") }}</div>{{ end }}
+  {{ range $block.content.items }}
+  <section class="rp-row">
+    <div class="rp-fig">
+      {{ with .figure }}
+      <div class="rg">{{ partial (printf "figs/%s.html" .) $page | replaceRE `<animate[^>]*/>` "" | safeHTML }}</div>
+      {{ end }}
+      {{ with .images }}
+      <div class="rp-imgs">
+        {{ range . }}<figure><img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy" width="{{ .width }}" height="{{ .height }}"><figcaption>{{ .caption | $page.RenderString }}</figcaption></figure>{{ end }}
+      </div>
+      {{ end }}
+    </div>
+    <div class="rp-txt">
+      <h3>{{ .name | $page.RenderString }}</h3>
+      {{ .text | $page.RenderString (dict "display" "block") }}
+      {{ with .formula }}<div class="rp-math">{{ range . }}<div>$${{ . | safeHTML }}$$</div>{{ end }}</div>{{ end }}
+      {{ with .where }}<p class="rp-where">{{ . | $page.RenderString }}</p>{{ end }}
+      {{ with .links }}<p class="rp-links">{{ range $i, $l := . }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end }}</p>{{ end }}
+    </div>
+  </section>
+  {{ end }}
+</div>

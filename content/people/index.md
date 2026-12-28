@@ -11,7 +11,7 @@ sections:
     content:
       title: People
       text: |
-        The CADENCE Lab is based in the [Department of Statistics at Texas A&M University](https://artsci.tamu.edu/statistics/) and is led by Debangan Dey. We work closely with collaborators in biostatistics, psychiatry, public health, and statistics across several institutions.
+        The BEATS Lab is based in the [Department of Statistics at Texas A&M University](https://artsci.tamu.edu/statistics/) and is led by Debangan Dey. We work closely with collaborators in biostatistics, psychiatry, public health, and statistics across several institutions.
       user_groups:
         - Principal Investigator
         - PhD Students

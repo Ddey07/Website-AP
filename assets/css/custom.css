@@ -16,7 +16,7 @@
   margin-left: auto;
   margin-right: auto;
 }
-/* ---------- CADENCE Lab additions ---------- */
+/* ---------- BEATS Lab additions ---------- */
 
 /* Hero: the theme's default hero padding is very tall; keep it moderate */
 .blox-hero.lab-hero .mx-auto.max-w-2xl {
@@ -115,3 +115,53 @@
   margin-top: 0.35em;
   margin-bottom: 0.35em;
 }
+
+/* Research page pillars (custom blox: layouts/partials/blox/research-pillar.html) */
+.rp { color: rgb(17 24 39); }
+.dark .rp { color: rgb(243 244 246); }
+.rp h2 { font-size: 1.875rem; font-weight: 700; margin: 0 0 0.5rem; text-align: center; }
+.rp-intro { max-width: 44rem; line-height: 1.65; }
+.rp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 2.25rem 0;
+  border-top: 1px solid rgb(226 232 240);
+}
+.dark .rp-row { border-color: rgb(51 65 85); }
+.rp h2 + .rp-row { border-top: 0; padding-top: 1.25rem; }
+@media (min-width: 900px) {
+  .rp-row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; align-items: start; }
+}
+.rp-fig .rg svg { max-width: 26rem; }
+.rp-txt { max-width: 40rem; }
+.rp-txt h3 { font-size: 1.25rem; font-weight: 600; margin: 0 0 0.5rem; }
+.rp-txt p { margin: 0 0 0.85rem; line-height: 1.65; color: rgb(55 65 81); }
+.dark .rp-txt p { color: rgb(209 213 219); }
+.rp-math { display: flex; flex-wrap: wrap; gap: 0 2.25rem; margin: 0.25rem 0 0.75rem; font-size: 1.02rem; }
+.rp-math > div { max-width: 100%; }
+.rp-math .katex-display { margin: 0.4rem 0; text-align: left; }
+.rp-math .katex-display > .katex { text-align: left; }
+.rp-txt .rp-where { font-size: 0.9rem; line-height: 1.6; color: rgb(75 85 99); }
+.dark .rp-txt .rp-where { color: rgb(170 180 195); }
+.rp-links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; }
+.rp-links a { color: rgb(67 56 202); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.dark .rp-links a { color: rgb(165 180 252); }
+.rp-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 30rem; }
+.rp-imgs figure { margin: 0; }
+.rp-imgs img { width: 100%; height: auto; background: #fff; border-radius: 4px; }
+.rp-imgs figcaption { font-size: 0.85rem; line-height: 1.4; margin-top: 0.4rem; color: rgb(75 85 99); }
+.dark .rp-imgs figcaption { color: rgb(170 180 195); }
+#theory, #digital-health, #environment, #studies, #funding { scroll-margin-top: 5rem; }
+
+/* Teaching page: banner for a new course */
+.course-new {
+  background: rgb(67 56 202);
+  color: #fff;
+  border-radius: 8px;
+  padding: 1.1rem 1.4rem;
+  margin: 0 0 1.75rem;
+}
+.prose .course-new p { margin: 0; color: #fff; }
+.prose .course-new .course-new-tag { font-weight: 600; }
+.prose .course-new .course-new-title { font-size: 1.375rem; font-weight: 700; line-height: 1.35; margin-top: 0.25rem; }

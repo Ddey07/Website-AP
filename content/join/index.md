@@ -9,7 +9,7 @@ design:
 sections:
   - block: markdown-wide
     content:
-      title: Join the CADENCE Lab
+      title: Join the BEATS Lab
       text: |
         **🚨 We are looking for motivated PhD, master's and undergraduate students to work on statistical and machine learning methods for analyzing data from wearables ⌚️, smartphones 📱, and contextual location information 📍.**
 
@@ -17,7 +17,7 @@ sections:
 
         ### PhD students
 
-        Prospective PhD students should apply to the [Texas A&M Statistics PhD program](https://artsci.tamu.edu/statistics/academics/graduate/index.html) and mention an interest in the CADENCE Lab in the statement of purpose. Current Texas A&M Statistics PhD students who would like to explore research with the group are welcome to e-mail Debangan directly with a CV and a short note about what interests you.
+        Prospective PhD students should apply to the [Texas A&M Statistics PhD program](https://artsci.tamu.edu/statistics/academics/graduate/index.html) and mention an interest in the BEATS Lab in the statement of purpose. Current Texas A&M Statistics PhD students who would like to explore research with the group are welcome to e-mail Debangan directly with a CV and a short note about what interests you.
 
         We look for strong foundations in probability and statistical inference, comfort with programming (R and/or Python; Julia or C++ are a plus), and curiosity about how people's health unfolds over days, weeks and seasons. Background in functional data analysis, spatial statistics, copulas, Bayesian computation, or mobile-health data is helpful but not required.
 
