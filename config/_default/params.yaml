@@ -38,6 +38,7 @@ header:
     show_search: true
     show_theme_chooser: true
     logo:
+      filename: "logo.svg"
       text: "BEATS Lab"
 
 # Site footer

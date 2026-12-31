@@ -165,3 +165,7 @@
 .prose .course-new p { margin: 0; color: #fff; }
 .prose .course-new .course-new-tag { font-weight: 600; }
 .prose .course-new .course-new-title { font-size: 1.375rem; font-weight: 700; line-height: 1.35; margin-top: 0.25rem; }
+
+/* Navbar: lab logo next to the lab name */
+.navbar-brand { display: inline-flex; align-items: center; gap: 0.6rem; }
+.navbar-brand svg { width: 36px; height: 36px; flex: none; }
