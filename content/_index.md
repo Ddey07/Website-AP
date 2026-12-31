@@ -45,6 +45,7 @@ sections:
       user_groups:
         - Principal Investigator
         - PhD Students
+        - Master's Students
         - Undergraduate Students
     design:
       compact: true

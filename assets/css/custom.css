@@ -68,7 +68,7 @@
   justify-content: center;
   gap: 2rem 1.5rem;
 }
-.people-block .people-grid--compact .person-card { width: 11rem; }
+.people-block .people-grid--compact .person-card { width: 10rem; }
 .people-block .person-card {
   display: flex;
   flex-direction: column;
